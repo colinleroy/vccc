@@ -5,7 +5,7 @@ vccc_SOURCES := \
 
 vccc_CLCFLAGS = -t apple2 \
 	-C 3rdparty/apple2-asm.cfg \
-	-vm -u __EXEHDR__ apple2.lib
+	-vm -m vccc.map -u __EXEHDR__ apple2.lib
 
 all: vccc.po
 

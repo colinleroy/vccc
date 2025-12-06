@@ -13,42 +13,56 @@
 ; You should have received a copy of the GNU General Public License
 ; along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-STAR     = $AA
-CH       = $24
-BASL     = $28
-HOME     = $FC58
-VTABZ    = $FC24
+STAR        := $AA
+CH          := $24
+BASL        := $28
+HOME        := $FC58
+VTABZ       := $FC24
+
+.segment "DATA"
+
+data:       .byte %11111111   ; Each byte represents one line in the top-left quarter
+            .byte %11111101
+            .byte %10101110
+            .byte %11001111
+            .byte %10001101
+            .byte %11110110
+            .byte %11111011
+            .byte %01101101
+            .byte %10110110
+            .byte %00000000
+
+mirror:     .byte 18,17,16,15 ; Mirror (0-9 => 18-9)
+            .byte 14,13,12,11
+            .byte 10,9
+
+.segment "CODE"
 
 .proc vccc2025
-        bit     $C082         ; Switch ROM in
-        jsr     HOME          ; Clear screen
+        jsr     HOME          ; Clear screen (we expect ROM to be paged in)
         ldx     #9            ; Init line 9, column is 0 from clear
-        txa
-        jsr     put_h_stars   ; And put the two left and right-most stars
+        jsr     put_h_stars_x ; And put the two left and right-most stars
 
-next_byte:                    ; Each byte represents one line in the top-left quarter
+next_line:
         ldy     #9            ; Init column 9
         sty     CH
-
-        sec                   ; Set carry so we draw the center vertical line
+                              ; Carry clear here
 next_col:
-        bcc     :+
-        txa                   ; Get current line
-        jsr     put_h_stars   ; First do left/right symmetry
+        bcs     :+
+        jsr     put_h_stars_x ; First do left/right symmetry
         lda     mirror,x      ; mirror vertically
-        jsr     put_h_stars   ; do the other couple, vertically
-:       lsr     bytes,x       ; and check next bit from data
+        jsr     put_h_stars_a ; do the other couple, vertically
+:       lsr     data,x        ; Get next bit from data to carry
         dec     CH
         bne     next_col      ; Done at zero!
 
         dex                   ; Decrement line,
-        bpl     next_byte     ; continue if >= 0
+        bpl     next_line     ; continue if >= 0
+        rts
 
-done:   bmi     done
-
-
-; Input: line in A
-put_h_stars:                  ; Draw two horizontally symmetrical stars
+put_h_stars_x:
+        txa                   ; Get current line
+put_h_stars_a:                ; Draw two horizontally symmetrical stars
         jsr     VTABZ
         ldy     CH            ; First one on the left,
         lda     #STAR
@@ -59,20 +73,4 @@ put_h_stars:                  ; Draw two horizontally symmetrical stars
         lda     #STAR         ; Second one on the right
         sta     (BASL),y
         rts
-
 .endproc
-
-.segment "DATA"
-
-bytes:      .byte %00000000
-            .byte %00000010
-            .byte %01010001
-            .byte %00110000
-            .byte %01110010
-            .byte %00001001
-            .byte %00000100
-            .byte %10010010
-            .byte %01001001
-            .byte %11111111
-
-mirror:     .byte 18,17,16,15,14,13,12,11,10,9
