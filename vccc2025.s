@@ -30,7 +30,7 @@ next_col:
 
         dex                   ; Decrement line,
         bpl     next_line     ; continue if >= 0
-        rts
+done:   bmi     done
 
 put_h_stars_x:
         txa                   ; Get current line

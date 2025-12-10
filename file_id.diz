@@ -11,6 +11,11 @@ Run the prebuilt .po disk image with your Apple II emulator
 of choice, ie:
  mame apple2e vccc.po
 Description:
+ The binary is installed on the .po floppy image as a boot sector.
+ The easiest way to test it is to point your emulator of choice
+ to the vccc.po file.
+ The source code will be available at:
+ https://github.com/colinleroy/vccc2025
  One quarter of the snowflake is encoded as bits in a nine-byte
  array.
  The array is parsed once and the stars output as pairs of

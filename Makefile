@@ -1,8 +1,9 @@
+ZIPNAME = colinleroy-mira_appleii_6502assemblerca65_73b_vc3-2025
+START_ADDR := 0x800
+
 .PHONY: all clean
 
-dist: vccc.po colinleroymira_apple2_asm_vc3-2025.zip
-
-START_ADDR := 0x800
+dist: vccc.po $(ZIPNAME).zip
 
 vccc_SOURCES := \
 	vccc2025.s \
@@ -18,7 +19,6 @@ vccc.po: vccc.bin
 	dd if=$^ of=$@
 	dd if=/dev/zero bs=1 count=$$((280*512-$$(du -b $^|cut -f1))) >> $@
 
-ZIPNAME = colinleroymira_apple2_asm_vc3-2025
 clean:
 	rm -rf *.bin *.o *.map *.dbg *.lbl *.tr $(ZIPNAME) $(ZIPNAME).zip vccc.po
 
