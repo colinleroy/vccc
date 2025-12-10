@@ -6,24 +6,9 @@ BASL        := $28
 HOME        := $FC58
 VTABZ       := $FC24
 
-.segment "DATA"
-
-data:       .byte %11111111   ; Each byte represents one line in the top-left quarter
-            .byte %11111101
-            .byte %10101110
-            .byte %11001111
-            .byte %10001101
-            .byte %11110110
-            .byte %11111011
-            .byte %01101101
-            .byte %10110110
-            .byte %00000000
-
-mirror:     .byte 18,17,16,15 ; Mirror (0-9 => 18-9)
-            .byte 14,13,12,11
-            .byte 10,9
-
-.segment "CODE"
+BOOT_SECTORS_COUNT = *
+.assert * = $800, error
+.byte           1
 
 .proc vccc2025
         jsr     HOME          ; Clear screen (we expect ROM to be paged in)
@@ -60,4 +45,19 @@ put_h_stars_a:                ; Draw two horizontally symmetrical stars
         lda     #STAR         ; Second one on the right
         sta     (BASL),y
         rts
+
+data:       .byte %11111111   ; Each byte represents one line in the top-left quarter
+            .byte %11111101
+            .byte %10101110
+            .byte %11001111
+            .byte %10001101
+            .byte %11110110
+            .byte %11111011
+            .byte %01101101
+            .byte %10110110
+            .byte %00000000
+
+mirror:     .byte 18,17,16,15 ; Mirror (0-9 => 18-9)
+            .byte 14,13,12,11
+            .byte 10,9
 .endproc
