@@ -25,7 +25,7 @@ clean:
 test: dist
 	mame apple2c -flop1 vccc.po
 
-$(ZIPNAME).zip: vccc.bin vccc2025.s result.png source.png file_id.diz
+$(ZIPNAME).zip: vccc.bin vccc.po vccc2025.s source-and-result.png file_id.diz
 	mkdir -p $(ZIPNAME)
 	cp $^ $(ZIPNAME)
 	zip $@ $(ZIPNAME)/*
