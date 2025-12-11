@@ -1,24 +1,21 @@
 ; Copyright (C) 2025 Colin Leroy-Mira <colin@colino.net>
 
 STAR        := $AA
-CH          := $24
+CH          := $00            ; Contains zero on boot
 BASL        := $28
-HOME        := $FC58
-VTABZ       := $FC24
+BASCALC     := $FBC1
 
 BOOT_SECTORS_COUNT = *
 .assert * = $800, error
 .byte           1
 
 .proc vccc2025
-        jsr     HOME          ; Clear screen (we expect ROM to be paged in)
         ldx     #9            ; Init line 9, column is 0 from clear
         jsr     put_h_stars_x ; And put the two left and right-most stars
 
 next_line:
         ldy     #9            ; Init column 9
         sty     CH
-                              ; Carry clear here
 next_col:
         bcs     :+
         jsr     put_h_stars_x ; First do left/right symmetry
@@ -35,7 +32,7 @@ done:   bmi     done
 put_h_stars_x:
         txa                   ; Get current line
 put_h_stars_a:                ; Draw two horizontally symmetrical stars
-        jsr     VTABZ
+        jsr     BASCALC
         ldy     CH            ; First one on the left,
         lda     #STAR
         sta     (BASL),y
