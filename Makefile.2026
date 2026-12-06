@@ -1,0 +1,32 @@
+YEAR = 2026
+ZIPNAME = colinleroy-mira_appleii_6502assemblerca65_62b_vc3-$(YEAR)
+START_ADDR := 0x800
+
+.PHONY: all clean
+
+dist: clean vccc.po $(ZIPNAME).zip
+
+vccc_SOURCES := \
+	vccc$(YEAR).s \
+
+vccc_CLCFLAGS = -t apple2 \
+	-C cfg/apple2-asm.cfg \
+	-vm -m vccc.map --start-addr $(START_ADDR)
+
+vccc.bin: $(vccc_SOURCES)
+	cl65 -g -Wl --dbgfile,vccc.dbg -Ln vccc.lbl $(vccc_CLCFLAGS) -o $@ $^
+
+vccc.po: vccc.bin
+	dd if=$^ of=$@
+	dd if=/dev/zero bs=1 count=$$((280*512-$$(du -b $^|cut -f1))) >> $@
+
+clean:
+	rm -rf *.bin *.o *.map *.dbg *.lbl *.tr $(ZIPNAME) $(ZIPNAME).zip vccc.po
+
+test: dist
+	mame apple2c -flop1 vccc.po
+
+$(ZIPNAME).zip: vccc.bin vccc.po vccc$(YEAR).s $(YEAR)/source-and-result.png $(YEAR)/file_id.diz
+	mkdir -p $(ZIPNAME)
+	cp $^ $(ZIPNAME)
+	zip $@ $(ZIPNAME)/*
