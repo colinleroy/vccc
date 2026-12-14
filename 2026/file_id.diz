@@ -3,9 +3,9 @@ VCCC 2026 - ASM CHRISTMAS on Apple II
 Author: Colin Leroy-Mira <colin@colino.net>
 Category: Christmas Challenge
 System: Apple II
-Len source code: 1357
-Len exe file: 63
-Len code only: 62
+Len source code: 1292
+Len exe file: 59
+Len code only: 58
 Instructions:
 Run the prebuilt .po disk image with your Apple II emulator
 of choice, ie:
