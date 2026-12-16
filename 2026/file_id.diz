@@ -3,9 +3,9 @@ VCCC 2026 - ASM CHRISTMAS on Apple II
 Author: Colin Leroy-Mira <colin@colino.net>
 Category: Christmas Challenge
 System: Apple II
-Len source code: 1292
-Len exe file: 59
-Len code only: 58
+Len source code: 1308
+Len exe file: 55
+Len code only: 54
 Instructions:
 Run the prebuilt .po disk image with your Apple II emulator
 of choice, ie:
@@ -16,9 +16,9 @@ Description:
  to the vccc.po file.
  The source code will be available at:
  https://github.com/colinleroy/vccc
- First we constrain the scrollwindow to 0,0 - 12x13, and write +
- Then we constrain it to 1,0 - 10x13, and write CHRISTMAS in 10
- loops, and a final C.
+ First we constrain the scrollwindow to 0,0 - 12x24, and write
+ 12*12 plus signs.  Then we constrain it to 1,0 - 10x24, and
+ write 100 characters worth of CHRISTMAS.
 Comments:
  Thanks, it was a fun challenge. I can't wait to see how much
  less bytes can perform the same task!

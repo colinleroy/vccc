@@ -1,5 +1,5 @@
 YEAR = 2026
-ZIPNAME = colinleroy-mira_appleii_6502assemblerca65_58b_vc3-$(YEAR)
+ZIPNAME = colinleroy-mira_appleii_6502assemblerca65_54b_vc3-$(YEAR)
 START_ADDR := 0x800
 
 .PHONY: all clean

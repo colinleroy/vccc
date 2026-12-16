@@ -4,36 +4,29 @@ COUT        := $FDED
 HOME        := $FC58
 WNDLFT      := $20
 WNDWDTH     := $21
-WNDBTM      := $23
-CV          := $25
 
 BOOT_SECTORS_COUNT = *
 .assert * = $800, error
 .byte           1
 .proc vccc2026
-        ; Clear screen, set CH=CV=0 - only needed on Apple ][+
-        jsr     HOME
-        ; Constrain scrollwindow to 0,0 12x13
-        ldx     #13
-        stx     WNDBTM
-        dex
+        jsr     HOME          ; Clear screen, set CH=CV=0 - for Apple ][+
+
+        ldx     #12           ; Constrain scrollwindow to 12 chars wide
         stx     WNDWDTH
-        ; Insert + signs on whole scrollwindow
-        lda     #('+'|$80)
-        ldy     #(12*13)
-:       jsr     COUT
-        dey
+
+        ldy     #(12*12)      ; Insert 12x12 + signs
+:       lda     #('+'|$80)
+        jsr     COUT
+        tya                   ; We'll exit the loop with A=1 which
+        dey                   ; we'll reuse later
         bne     :-
         ; Now CH=0 because we wrote the whole scrollwindow
-        ; Constrain scrollwindow to 1,0 10x13
-        inc     WNDLFT
-        lda     #10
-        sta     WNDWDTH
-        ; Go to line 1,
-        lda     #1
-        jsr     TABV
-        ; And output 100 chars from the 8-chars string
-        ldy     #100
+        sta     WNDLFT        ; Constrain scrollwindow to 1-11
+        ldy     #10
+        sty     WNDWDTH
+
+        jsr     TABV          ; Go to line 1 using our A=1 from before
+        ldy     #(10*10)      ; And output 10x10 chars from the 8-chars string
 :       ldx     #8
 :       lda     christmas,x
         jsr     COUT
